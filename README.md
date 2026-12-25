@@ -88,6 +88,26 @@ Source classes must implement the `Magebit\AgenticCommerce\Api\Mapping\SourceInt
 
 Check out the default `ac_product_feed_mapping.xml` config for a full reference.
 
+## GDPR anonymization (smile/gdpr-dump)
+
+This module includes a [Smile GdprDump](https://github.com/Smile-SA/gdpr-dump) **5.x** profile at `gdpr.yaml` (table rules only; no `extends: magento2` here). In the Magento project that consumes this package, list both the core template and this module in the root `gdpr.yaml`:
+
+```yaml
+extends:
+    - 'magento2'
+    - 'vendor/magebitcom/magento2-module-agentic-commerce/gdpr.yaml'
+
+version: '2.4.8'
+
+database:
+    host: '%env(DB_HOST)%'
+    user: '%env(DB_USER)%'
+    password: '%env(DB_PASSWORD)%'
+    name: '%env(DB_NAME)%'
+```
+
+Run `gdpr-dump.phar gdpr.yaml` (or your project wrapper) to produce an anonymized dump.
+
 ## Contributing
 
 Found a bug, have a feature suggestion or just want to help in general? Contributions are very welcome! Check out the list of active issues or submit one yourself.

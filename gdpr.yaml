@@ -1,0 +1,7 @@
+---
+tables:
+    magebit_ac_idempotency:
+        # Short-lived idempotency cache (24h TTL, cron cleanup). `response` holds JSON checkout
+        # session payloads that can include buyer and address data. No other tables reference
+        # this table (PK `entity_id`, unique `key`; no outbound/inbound FKs).
+        truncate: true
